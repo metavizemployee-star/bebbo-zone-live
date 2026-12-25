@@ -1,12 +1,12 @@
 // ============================================================
 //  Synchronized music. The host controls it.
-//  To add a song: put the file in assets/music/ and add a line here.
+//  To add a song: put the file in  and add a line here.
 //  Only use music you have permission to use.
 // ============================================================
 const songs = [
-  { title: "Chill Lobby", file: "assets/music/chill-lobby.mp3" },
-  { title: "Dice Bounce", file: "assets/music/dice-bounce.mp3" },
-  { title: "Final Token", file: "assets/music/final-token.mp3" },
+  { title: "Chill Lobby", file: "chill-lobby.mp3" },
+  { title: "Dice Bounce", file: "dice-bounce.mp3" },
+  { title: "Final Token", file: "final-token.mp3" },
 ];
 
 (function () {
