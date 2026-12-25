@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bebbo Zone | Play. Talk. Laugh. Repeat.</title>
+  <meta name="description" content="Truth &amp; Dare, Ludo, voice, chat and music in one private room.">
+  <meta name="theme-color" content="#0d1524">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing">
+  <header class="topbar wrap">
+    <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="36" height="36"><span>Bebbo Zone</span></a>
+    <a class="btn btn-ghost btn-small" href="login.html" data-guest>Login</a>
+  </header>
+
+  <main class="hero wrap">
+    <div class="hero-copy">
+      <h1>Bebbo Zone</h1>
+      <p class="tagline">Play. Talk. Laugh. Repeat.</p>
+      <p class="lead">Open a private room, send your friends the code, and play Truth &amp; Dare or Ludo together with voice, chat and music.</p>
+      <div class="hero-actions" data-guest>
+        <a class="btn btn-primary btn-big" href="register.html">Create Account</a>
+        <a class="btn btn-ghost btn-big" href="login.html">Login</a>
+      </div>
+      <div class="hero-actions" data-member hidden>
+        <a class="btn btn-primary btn-big" href="dashboard.html">Go to dashboard</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-board">
+        <i class="yard red"><b></b><b></b><b></b><b></b></i><i class="yard green"><b></b><b></b><b></b><b></b></i>
+        <i class="yard blue"><b></b><b></b><b></b><b></b></i><i class="yard yellow"><b></b><b></b><b></b><b></b></i>
+        <span class="art-home"></span>
+      </div>
+      <div class="art-card art-truth"><small>Truth</small>What song do you secretly love?</div>
+      <div class="art-card art-dare"><small>Dare</small>Talk like a robot until your next turn.</div>
+      <div class="dice art-dice" data-face="5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </main>
+
+  <section class="features wrap">
+    <article class="glass feature red"><h2>Truth &amp; Dare</h2><p>Everyone sees the same question at the same moment, one player at a time.</p></article>
+    <article class="glass feature yellow"><h2>Ludo</h2><p>Two to four players on the board. Everyone else in the room can watch.</p></article>
+    <article class="glass feature blue"><h2>Voice and music</h2><p>Your mic stays off until you turn it on. The host picks the music for the room.</p></article>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

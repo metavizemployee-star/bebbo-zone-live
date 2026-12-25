@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard | Bebbo Zone</title>
+  <meta name="description" content="Truth &amp; Dare, Ludo, voice, chat and music in one private room.">
+  <meta name="theme-color" content="#0d1524">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dash-page">
+  <header class="topbar wrap">
+    <a class="brand" href="dashboard.html"><img src="assets/images/logo.svg" alt="" width="36" height="36"><span>Bebbo Zone</span></a>
+    <button class="btn btn-ghost btn-small" id="logout" type="button">Logout</button>
+  </header>
+
+  <main class="wrap dash">
+    <h1>Welcome, <span id="welcome-name">…</span> 👋</h1>
+    <div class="dash-grid">
+      <section class="glass dash-card create-card">
+        <h2>Start a room</h2>
+        <p class="muted">You become the host and get a code to share.</p>
+        <button class="btn btn-primary btn-big" id="create-room" type="button">Create Room</button>
+      </section>
+      <form class="glass dash-card" id="join-form" novalidate>
+        <h2>Join friends</h2>
+        <label for="room-code" class="muted">Enter room code</label>
+        <input id="room-code" class="code-input" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn btn-mint btn-big" type="submit">Join Room</button>
+      </form>
+      <section class="glass dash-card profile-card">
+        <h2>Your profile</h2>
+        <div class="profile-row"><span class="avatar" id="profile-avatar"></span>
+          <div><strong id="profile-name">…</strong><small class="online">Online</small></div></div>
+        <p class="muted" id="profile-email"></p>
+      </section>
+    </div>
+  </main>
+  <div class="page-loader" id="loader"><span class="spinner"></span><p>Loading profile…</p></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

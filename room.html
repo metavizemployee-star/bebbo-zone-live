@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Room | Bebbo Zone</title>
+  <meta name="description" content="Truth &amp; Dare, Ludo, voice, chat and music in one private room.">
+  <meta name="theme-color" content="#0d1524">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="room-page">
+  <header class="room-bar">
+    <span class="brand"><img src="assets/images/logo.svg" alt="" width="36" height="36"><span>Bebbo Zone</span></span>
+    <div class="code-pill"><small>Room code</small><strong id="room-code">······</strong>
+      <button class="btn btn-small btn-ghost" id="copy-code" type="button">Copy Code</button></div>
+    <span class="conn" id="conn" data-state="wait">Connecting</span>
+    <button class="btn btn-small btn-ghost" id="leave-room" type="button">Leave</button>
+  </header>
+
+  <main class="room-grid">
+    <aside class="col-left">
+      <section class="glass panel" id="players-panel">
+        <h2>Players <span class="count" id="player-count"></span></h2>
+        <ul class="players" id="players"></ul>
+      </section>
+      <section class="glass panel" id="voice-panel">
+        <h2>Voice</h2>
+        <button class="btn btn-mic" data-mic type="button">🎤 Turn Mic On</button>
+        <p class="muted small" id="voice-note">Only you can turn your mic on. You can always listen.</p>
+      </section>
+      <section class="glass panel" id="host-panel" hidden>
+        <h2>Host controls</h2>
+        <button class="btn btn-ghost" id="host-td" type="button">Start Truth &amp; Dare</button>
+        <button class="btn btn-ghost" id="host-ludo" type="button">Start Ludo</button>
+        <button class="btn btn-ghost" id="host-music" type="button">Music Controls</button>
+      </section>
+    </aside>
+
+    <section class="glass col-game" id="game-panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="truth_dare" type="button">Truth &amp; Dare</button>
+        <button role="tab" data-tab="ludo" type="button">Ludo</button>
+        <button data-open-chat class="tab-chat" type="button">Chat</button>
+      </div>
+      <div class="game-view" id="view-truth_dare" hidden></div>
+      <div class="game-view" id="view-ludo" hidden></div>
+    </section>
+
+    <aside class="col-right">
+      <section class="glass panel chat" id="chat-panel" aria-label="Chat">
+        <h2>Chat <button class="btn btn-small btn-ghost chat-close" id="chat-close" type="button">Close</button></h2>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" tabindex="0"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" maxlength="300" placeholder="Type message…" aria-label="Message" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </section>
+      <section class="glass panel music" id="music-panel">
+        <h2>Now playing</h2>
+        <p class="song" id="song-name">🎵 …</p>
+        <input type="range" id="music-seek" min="0" max="1000" value="0" aria-label="Song position">
+        <div class="music-buttons" id="music-buttons">
+          <button class="btn btn-ghost" data-music="prev" type="button">Previous</button>
+          <button class="btn btn-primary" data-music="toggle" type="button">▶ Play</button>
+          <button class="btn btn-ghost" data-music="next" type="button">Next</button>
+        </div>
+        <label class="volume">🔊 Volume<input type="range" id="music-volume" min="0" max="100" value="40"></label>
+        <p class="muted small" id="music-note"></p>
+      </section>
+    </aside>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Room sections">
+    <button data-scroll="game-panel" type="button"><b>🎲</b>Game</button>
+    <button data-scroll="players-panel" type="button"><b>👥</b>Players</button>
+    <button data-mic class="nav-mic" type="button">🎤 Turn Mic On</button>
+    <button data-open-chat type="button"><b>💬</b>Chat<i class="badge" id="chat-badge" hidden></i></button>
+    <button data-scroll="music-panel" type="button"><b>🎵</b>Music</button>
+  </nav>
+
+  <button class="btn btn-mint sound-unlock" id="sound-unlock" type="button" hidden>🔊 Tap to turn on sound</button>
+  <div class="page-loader" id="loader"><span class="spinner"></span><p>Joining room…</p></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/truth-dare.js"></script>
+  <script src="js/ludo.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/music.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create Account | Bebbo Zone</title>
+  <meta name="description" content="Truth &amp; Dare, Ludo, voice, chat and music in one private room.">
+  <meta name="theme-color" content="#0d1524">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-box">
+    <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="36" height="36"><span>Bebbo Zone</span></a>
+    <form class="glass auth-card" id="register-form" novalidate>
+      <h1>Create your account</h1>
+      <label>Username<input type="text" name="username" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false" required>
+        <small>3 to 20 letters, numbers or underscores</small></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Password<input type="password" name="password" autocomplete="new-password" required>
+        <small>At least 6 characters</small></label>
+      <p class="form-message" role="alert"></p>
+      <button class="btn btn-primary btn-big" type="submit">Create Account</button>
+      <p class="muted center">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
